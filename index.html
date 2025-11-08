@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JAJANNMAUDYE - Risol & Donat</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+      :root {
+        /* Palet Biru Baru untuk Gradasi yang Lebih Estetis */
+        --blue-light: #8ecae6; /* Biru langit cerah, untuk highlight/gradasi awal */
+        --blue-medium: #219ebc; /* Biru laut, warna utama untuk kontras */
+        --blue-dark: #023047; /* Biru navy gelap, untuk teks dan elemen penting */
+        --blue-soft: #edf6f9; /* Biru sangat pucat, background dasar */
+        --light-text: #ffffff; /* Putih bersih */
+        --gradient: linear-gradient(
+          135deg,
+          var(--blue-light) 0%,
+          var(--blue-medium) 100%
+        ); /* Gradasi Utama */
+        --hover-gradient: linear-gradient(
+          45deg,
+          var(--blue-dark) 0%,
+          var(--blue-medium) 100%
+        ); /* Gradasi Hover/Kontras */
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--blue-soft);
+        margin: 0;
+        display: grid;
+        grid-template-areas:
+          "area1 area2 area2 area2"
+          "area3 area4 area4 area4"
+          "area3 area4 area4 area4"
+          "area7 area8 area10 area10"
+          "area9 area8 area10 area10";
+        grid-template-columns: 1fr 1fr 1fr 1.5fr;
+        grid-template-rows: auto auto 1fr auto auto;
+        min-height: 100vh;
+        color: var(--blue-dark);
+        animation: fadeIn 1s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      header,
+      nav,
+      aside,
+      main,
+      footer {
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      /* AREA 1 (Header Teks) */
+      header {
+        grid-area: area1;
+        background: var(--gradient);
+        color: var(--light-text);
+        text-align: center;
+        padding: 10px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        line-height: 1.3;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        animation: slideDown 0.8s ease-out;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* AREA 2 (Navigasi) */
+      nav {
+        grid-area: area2 / area2 / area2 / area5;
+        background-color: var(--blue-light);
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        padding: 10px;
+        border-bottom: 2px solid var(--blue-medium);
+        animation: slideInLeft 1s ease-out;
+      }
+
+      @keyframes slideInLeft {
+        from {
+          transform: translateX(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      nav a {
+        color: var(--blue-dark);
+        text-decoration: none;
+        font-weight: 500;
+        background-color: var(--blue-soft);
+        padding: 8px 16px;
+        border-radius: 25px;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s,
+          box-shadow 0.3s;
+        margin: 4px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      nav a:hover {
+        background-color: var(
+          --blue-dark
+        ); /* Menggunakan warna gelap untuk kontras */
+        color: white;
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* AREA 3 (Sidebar/Aside) */
+      aside {
+        grid-area: area3 / area1 / area4 / area1;
+        background-color: var(--blue-soft);
+        padding: 25px 20px;
+        border-right: 2px solid var(--blue-medium);
+        align-self: stretch;
+        animation: slideInUp 1.2s ease-out;
+      }
+
+      @keyframes slideInUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      aside h3 {
+        color: var(--blue-medium);
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+        border-bottom: 2px solid var(--blue-light);
+        padding-bottom: 8px;
+      }
+
+      aside ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      aside li {
+        background-color: var(--blue-light);
+        color: var(--blue-dark); /* Warna teks disesuaikan */
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        font-size: 15px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      aside li:hover {
+        background-color: var(--blue-dark); /* Warna gelap saat hover */
+        transform: translateX(5px) scale(1.02);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        color: white;
+      }
+
+      /* AREA 4, 5, 6 (Main Content) */
+      main {
+        grid-area: area4 / area2 / area4 / area5;
+        padding: 30px;
+        background-color: var(--light-text); /* Warna putih dari light-text */
+        border-radius: 10px;
+        margin: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+          "judul judul"
+          "kolom5 kolom6";
+        gap: 20px;
+        animation: fadeInUp 1.5s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      main .judul {
+        grid-column: 1 / 3;
+        text-align: center;
+        padding: 10px;
+        background-color: var(--blue-light);
+        border-radius: 10px;
+      }
+
+      main .judul h2 {
+        display: inline-block;
+        overflow: hidden;
+        border-right: 3px solid var(--blue-dark);
+        white-space: nowrap;
+        letter-spacing: 2px;
+        animation: typing 3s steps(35, end), blink-caret 0.75s step-end infinite;
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--blue-dark);
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: var(--blue-dark);
+        }
+      }
+
+      main .kolom:nth-child(2) {
+        grid-area: kolom5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        border: 1px solid var(--blue-light); /* Border disesuaikan */
+        border-radius: 10px;
+        transition: box-shadow 0.3s, transform 0.3s;
+      }
+
+      main .kolom:nth-child(3) {
+        grid-area: kolom6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        border: 1px solid var(--blue-light); /* Border disesuaikan */
+        border-radius: 10px;
+        transition: box-shadow 0.3s, transform 0.3s;
+      }
+
+      main .kolom:hover {
+        background: var(--blue-light);
+        box-shadow: 0 6px 15px rgba(2, 48, 71, 0.4); /* Shadow dari warna gelap */
+        transform: translateY(-5px);
+      }
+
+      main .kolom h3 {
+        color: var(--blue-medium);
+        margin-top: 10px;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      main img {
+        width: 250px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      main .kolom:hover img {
+        transform: scale(1.05) rotate(2deg);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        filter: brightness(1.1);
+      }
+
+      /* Gambar Diperkecil (50%) */
+      img {
+        max-width: 50%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        margin: 10px 0;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s;
+      }
+
+      img:hover {
+        transform: scale(1.05) rotate(1deg);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        filter: brightness(1.1);
+      }
+
+      /* AREA 7, 8, 9, 10 (Footer) */
+      footer {
+        grid-area: area7 / area1 / area6 / area5;
+        background: var(
+          --hover-gradient
+        ); /* Gradasi yang lebih gelap untuk footer */
+        color: var(--light-text);
+        padding: 15px;
+        font-size: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        display: grid;
+        grid-template-areas:
+          "box7 box8 box10"
+          "box7 box9 box10";
+        grid-template-columns: 1.2fr 1.5fr 2fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 10px;
+        align-items: stretch;
+        justify-content: center;
+        border-radius: 10px;
+        animation: slideInUp 1.8s ease-out;
+      }
+
+      footer .box:nth-child(1) {
+        grid-area: box7;
+      }
+      footer .box:nth-child(2) {
+        grid-area: box8;
+      }
+      footer .box:nth-child(3) {
+        grid-area: box10;
+      }
+      footer .box:nth-child(4) {
+        grid-area: box9;
+      }
+
+      footer .box {
+        text-align: center;
+        padding: 10px;
+        background-color: rgba(255, 255, 255, 0.2); /* Transparansi tetap */
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      footer .box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      footer .box:nth-child(2) {
+        justify-content: center;
+      }
+
+      footer .box:nth-child(4) {
+        text-align: center;
+        justify-content: flex-start;
+      }
+
+      footer h4 {
+        color: var(--blue-soft);
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-weight: 600;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        padding-bottom: 5px;
+      }
+
+      footer table {
+        width: 90%;
+        margin: 10px auto;
+        border-collapse: collapse;
+        font-size: 14px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      footer form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      footer th,
+      footer td {
+        padding: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        text-align: left;
+      }
+
+      footer th {
+        background-color: rgba(0, 0, 0, 0.2);
+        font-weight: 500;
+      }
+
+      footer form input {
+        width: 90%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: none;
+        border-radius: 5px;
+        font-family: inherit;
+        color: var(--blue-dark);
+        transition: box-shadow 0.3s;
+      }
+
+      footer form input:focus {
+        box-shadow: 0 0 5px var(--blue-light);
+      }
+
+      footer form button {
+        background-color: var(--blue-light);
+        color: var(--blue-dark);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.3s, transform 0.2s;
+        text-transform: uppercase;
+      }
+
+      footer form button:hover {
+        background-color: var(
+          --blue-dark
+        ); /* Disesuaikan untuk kontras yang baik */
+        color: white;
+        transform: scale(1.05);
+      }
+
+      footer iframe {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        min-height: 250px;
+        margin: 10px 0 0 0;
+        border-radius: 8px;
+      }
+
+      footer .box p {
+        margin: 8px 0;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      @media (max-width: 1024px) {
+        body {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+          gap: 5px;
+        }
+
+        footer {
+          grid-template-columns: 1fr 1fr;
+          grid-template-areas:
+            "box7 box10"
+            "box8 box10"
+            "box9 box9";
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          grid-template-areas:
+            "area1 area1 area1 area1"
+            "area2 area2 area2 area2"
+            "area3 area3 area3 area3"
+            "area4 area4 area4 area4"
+            "area4 area4 area4 area4"
+            "area7 area7 area7 area7"
+            "area8 area8 area8 area8"
+            "area9 area9 area9 area9"
+            "area10 area10 area10 area10";
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto auto 1fr auto auto auto auto auto;
+        }
+
+        footer {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "box7"
+            "box8"
+            "box9"
+            "box10";
+          gap: 10px;
+        }
+
+        footer .box:nth-child(4) {
+          text-align: center;
+          padding-left: 15px;
+        }
+
+        footer .box p {
+          text-align: center;
+        }
+
+        header {
+          grid-area: area1;
+        }
+        nav {
+          grid-area: area2;
+          justify-content: center;
+        }
+        aside {
+          grid-area: area3;
+          border-right: none;
+          border-bottom: 2px solid var(--blue-medium);
+          border-radius: 0;
+        }
+        main {
+          grid-area: area4;
+          display: flex;
+          flex-direction: column;
+        }
+        main .judul h2 {
+          animation: none;
+          white-space: normal;
+          border-right: none;
+          font-size: 1.5rem;
+        }
+        @keyframes blink-caret {
+          from,
+          to {
+            border-color: transparent;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      JAJANN.MAUDYE<br />
+      Risol & Donat Lezat
+    </header>
+
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="pesan.html">Pesan</a>
+      <a href="lokasi.html">Lokasi</a>
+      <a href="profil.html">Profil Mahasiswa</a>
+    </nav>
+
+    <aside>
+      <h3>Menu Favorit</h3>
+      <ul>
+        <li>Risol Mayo Pedas</li>
+        <li>Risol Smoke Beef</li>
+        <li>Donat Coklat</li>
+        <li>Donat Keju</li>
+        <li>Mini Donat Mix</li>
+      </ul>
+    </aside>
+
+    <main>
+      <div class="judul">
+        <h2><center>Selamat Datang di JAJANN.MAUDYE!</center></h2>
+        <p style="text-align: center">
+          Kami menyajikan snack homemade dengan rasa spesial, cocok untuk semua
+          suasana.
+        </p>
+      </div>
+
+      <div class="kolom">
+        <img src="img/risolmayo.jpg" alt="Risol Mayones" />
+        <h3>Risol Mayones</h3>
+        <p>
+          Risol isi smoked beef dan mayones creamy, digoreng renyah setiap hari.
+        </p>
+      </div>
+
+      <div class="kolom">
+        <img src="img/dnt.jpg" alt="Donat Empuk" />
+        <h3>Donat Topping</h3>
+        <p>
+          Donat lembut dan manis pas, tersedia berbagai varian topping
+          favoritmu!
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="box">
+        <h4>Harga Menu</h4>
+        <table>
+          <tr>
+            <th>Menu</th>
+            <th>Harga</th>
+          </tr>
+          <tr>
+            <td>Risol Mayo</td>
+            <td>Rp5.000</td>
+          </tr>
+          <tr>
+            <td>Donat Coklat</td>
+            <td>Rp5.000</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="box">
+        <h4>Pesan Sekarang</h4>
+        <form>
+          <input type="text" placeholder="Nama" required /><br /><br />
+          <input
+            type="number"
+            placeholder="Jumlah Pesanan"
+            required
+          /><br /><br />
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+
+      <div class="box">
+        <h4>Temukan Kami</h4>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1128.9812197793763!2d112.17564826960096!3d-8.086342999496377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOMKwMDUnMTAuOCJTIDExMsKwMTAnMzQuNyJF!5e1!3m2!1sid!2sid!4v1762441361601!5m2!1sid!2sid"
+          width="400"
+          height="300"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="box">
+        <h4 style="text-align: center"><b>Kontak</b></h4>
+        <p>📞 0857-0827-3233</p>
+        <p>📍 Sananwetan, Kota Blitar</p>
+        <p>📧 Instagram @jajann.maudye</p>
+      </div>
+    </footer>
+  </body>
+</html>

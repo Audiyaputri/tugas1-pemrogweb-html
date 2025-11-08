@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JAJANNMAUDYE - Menu</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+      :root {
+        /* Palet Biru Baru untuk Gradasi yang Lebih Estetis */
+        --blue-light: #8ecae6; /* Biru langit cerah, untuk highlight/gradasi awal */
+        --blue-medium: #219ebc; /* Biru laut, warna utama untuk kontras */
+        --blue-dark: #023047; /* Biru navy gelap, untuk teks dan elemen penting */
+        --blue-soft: #edf6f9; /* Biru sangat pucat, background dasar */
+        --light-text: #ffffff; /* Putih bersih */
+        --gradient: linear-gradient(
+          135deg,
+          var(--blue-light) 0%,
+          var(--blue-medium) 100%
+        ); /* Gradasi Utama */
+        --hover-gradient: linear-gradient(
+          45deg,
+          var(--blue-dark) 0%,
+          var(--blue-medium) 100%
+        ); /* Gradasi Hover/Kontras */
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--blue-soft);
+        margin: 0;
+        /* Menggunakan Grid Layout yang Sesuai dengan Struktur Area Default */
+        display: grid;
+        grid-template-areas:
+          "area1 area2 area2 area2"
+          "area3 area4 area4 area4"
+          "area3 area4 area4 area4"
+          "area5 area5 area5 area5"; /* Mengubah penamaan footer menjadi area5 */
+        grid-template-columns: 1fr 1fr 1fr 1.5fr;
+        grid-template-rows: auto 1fr 1fr auto;
+        min-height: 100vh;
+        color: var(--blue-dark);
+        animation: fadeIn 1s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      header,
+      nav,
+      aside,
+      main,
+      footer {
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      /* AREA 1 (Header Teks) */
+      header {
+        grid-area: area1;
+        background: var(--gradient);
+        color: var(--light-text);
+        text-align: center;
+        padding: 10px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        line-height: 1.3;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        animation: slideDown 0.8s ease-out;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* AREA 2 (Navigasi) */
+      nav {
+        /* Memperbaiki cakupan grid-area untuk area2 */
+        grid-area: area2 / area2 / area2 / area5;
+        background-color: var(--blue-light);
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        padding: 10px;
+        border-bottom: 2px solid var(--blue-medium);
+        animation: slideInLeft 1s ease-out;
+      }
+
+      @keyframes slideInLeft {
+        from {
+          transform: translateX(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      nav a {
+        color: var(--blue-dark);
+        text-decoration: none;
+        font-weight: 500;
+        background-color: var(--blue-soft);
+        padding: 8px 16px;
+        border-radius: 25px;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s,
+          box-shadow 0.3s;
+        margin: 4px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      nav a:hover {
+        background-color: var(
+          --blue-dark
+        ); /* Menggunakan warna gelap untuk kontras */
+        color: white;
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* AREA 3 (Sidebar/Aside) */
+      aside {
+        /* Mengatur grid area untuk aside */
+        grid-area: area3;
+        background-color: var(--blue-soft);
+        padding: 25px 20px;
+        border-right: 2px solid var(--blue-medium);
+        align-self: stretch;
+        animation: slideInUp 1.2s ease-out;
+      }
+
+      @keyframes slideInUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      aside h3 {
+        color: var(--blue-medium);
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+        border-bottom: 2px solid var(--blue-light);
+        padding-bottom: 8px;
+      }
+
+      aside ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      aside li {
+        background-color: var(--blue-light);
+        color: var(--blue-dark); /* Warna teks disesuaikan */
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        font-size: 15px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      aside li:hover {
+        background-color: var(--blue-dark); /* Warna gelap saat hover */
+        transform: translateX(5px) scale(1.02);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        color: white;
+      }
+
+      /* AREA 4 (Main Content) */
+      main {
+        /* Mengatur grid area untuk main content */
+        grid-area: area4;
+        padding: 30px;
+        background-color: var(--light-text); /* Warna putih dari light-text */
+        border-radius: 10px;
+        margin: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+        /* Menggunakan flexbox untuk tata letak menu */
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Memastikan konten berada di tengah */
+        gap: 20px;
+        animation: fadeInUp 1.5s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* Styling untuk H2 */
+      main h2 {
+        text-align: center;
+        padding: 10px;
+        display: inline-block;
+        overflow: hidden;
+        border-right: 3px solid var(--blue-dark);
+        white-space: nowrap;
+        letter-spacing: 2px;
+        /* Animasi typing */
+        animation: typing 5s steps(35, end), blink-caret 0.75s step-end infinite;
+        margin: 0 auto;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--blue-dark);
+        max-width: 100%; /* Batasi agar typing tidak melebar keluar */
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: var(--blue-dark);
+        }
+      }
+
+      /* Styling untuk Tabel Menu */
+      main table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        overflow: hidden; /* Penting untuk border-radius */
+      }
+
+      main th,
+      main td {
+        padding: 12px 15px;
+        text-align: center;
+        border: 1px solid var(--blue-light);
+        vertical-align: middle;
+      }
+
+      main th {
+        background-color: var(--blue-medium);
+        color: var(--light-text);
+        font-weight: 600;
+      }
+
+      main tr:nth-child(even) {
+        background-color: var(
+          --blue-soft
+        ); /* Warna latar belakang selang-seling */
+      }
+
+      main tr:hover {
+        background-color: var(--blue-light);
+      }
+
+      /* Styling untuk Gambar di dalam tabel */
+      main td img {
+        width: 80px; /* Ukuran gambar menu */
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+        border: 2px solid var(--blue-light);
+      }
+
+      /* Styling untuk Tombol Pesan */
+      .pesan-btn {
+        display: inline-block;
+        padding: 8px 15px;
+        background-color: var(--blue-medium);
+        color: var(--light-text);
+        text-decoration: none;
+        border-radius: 20px;
+        font-weight: 500;
+        transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        font-size: 0.9rem;
+      }
+
+      .pesan-btn:hover {
+        background-color: var(--blue-dark);
+        transform: scale(1.05);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      /* AREA 5 (Footer) */
+      footer {
+        /* Mengubah area menjadi area5 untuk footer */
+        grid-area: area5;
+        background: var(
+          --hover-gradient
+        ); /* Gradasi yang lebih gelap untuk footer */
+        color: var(--light-text);
+        padding: 15px;
+        font-size: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        animation: slideInUp 1.8s ease-out;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Media Queries */
+      @media (max-width: 1024px) {
+        body {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+          gap: 5px;
+          grid-template-areas:
+            "area1"
+            "area2"
+            "area3"
+            "area4"
+            "area5";
+        }
+
+        header {
+          grid-area: area1;
+        }
+        nav {
+          grid-area: area2;
+          justify-content: center;
+        }
+        aside {
+          grid-area: area3;
+          border-right: none;
+          border-bottom: 2px solid var(--blue-medium);
+          border-radius: 0;
+        }
+        main {
+          grid-area: area4;
+          margin: 10px;
+        }
+        footer {
+          grid-area: area5;
+        }
+
+        main h2 {
+          font-size: 1.5rem;
+          white-space: normal;
+          border-right: none;
+          animation: none;
+        }
+
+        @keyframes typing {
+          to {
+            width: 100%;
+          }
+        }
+        @keyframes blink-caret {
+          from,
+          to {
+            border-color: transparent;
+          }
+        }
+
+        main iframe {
+          height: 250px;
+        }
+      }
+      /* Media Queries */
+      @media (max-width: 1024px) {
+        body {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+          gap: 5px;
+          grid-template-areas:
+            "area1"
+            "area2"
+            "area3"
+            "area4"
+            "area5";
+        }
+
+        header {
+          grid-area: area1;
+        }
+        nav {
+          grid-area: area2;
+          justify-content: center;
+        }
+        aside {
+          grid-area: area3;
+          border-right: none;
+          border-bottom: 2px solid var(--blue-medium);
+          border-radius: 0;
+        }
+        aside h3 {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+        aside ul {
+          display: flex; /* Flexbox untuk li */
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 0;
+        }
+        aside li {
+          margin: 5px;
+          padding: 8px 15px;
+          font-size: 14px;
+          transform: none; /* Hilangkan animasi transform di mobile */
+          transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        aside li:hover {
+          transform: none; /* Pastikan tidak ada transform saat hover di mobile */
+        }
+
+        main {
+          grid-area: area4;
+          margin: 10px;
+          padding: 20px 10px;
+          /* PENTING: Scroll horizontal diaktifkan untuk menjaga tata letak tabel */
+          overflow-x: auto;
+          display: block; /* Mengabaikan flexbox dari desktop */
+          width: auto;
+        }
+
+        main h2 {
+          font-size: 1.5rem;
+          white-space: normal;
+          border-right: none;
+          animation: none;
+          width: auto;
+          max-width: 100%;
+        }
+
+        /* Atur ulang tabel agar tidak terpotong */
+        main table {
+          /* Set minimal lebar agar tabel tetap terlihat utuh dan bisa di-scroll */
+          min-width: 650px;
+        }
+
+        /* Pastikan gambar di tabel ukurannya sesuai untuk mobile */
+        main td img {
+          width: 60px;
+          height: 60px;
+        }
+
+        @keyframes typing {
+          to {
+            width: 100%;
+          }
+        }
+        @keyframes blink-caret {
+          from,
+          to {
+            border-color: transparent;
+          }
+        }
+
+        main iframe {
+          height: 250px;
+        }
+
+        footer {
+          grid-area: area5;
+          font-size: 14px;
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      JAJANN.MAUDYE<br />
+      Risol & Donat Lezat
+    </header>
+
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="pesan.html">Pesan</a>
+      <a href="lokasi.html">Lokasi</a>
+      <a href="profil.html">Profil Mahasiswa</a>
+    </nav>
+
+    <aside>
+      <h3>Kategori Menu</h3>
+      <ul>
+        <li>Risol</li>
+        <li>Donat</li>
+        <li>Paket Hemat</li>
+        <li>Minuman</li>
+      </ul>
+    </aside>
+
+    <main>
+      <h2>Daftar Menu JAJANN.MAUDYE</h2>
+      <table>
+        <tr>
+          <th>No</th>
+          <th>Gambar</th>
+          <th>Nama Produk</th>
+          <th>Deskripsi</th>
+          <th>Harga</th>
+          <th>Pemesanan</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td><img src="img/ricol.webp" alt="Risol Mayo" /></td>
+          <td>Risol Mayones</td>
+          <td>Isi smoke beef & mayones creamy, gurih dan renyah.</td>
+          <td>Rp5.000</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><img src="img/risolpedas.jpg" alt="Risol Pedas" /></td>
+          <td>Risol Mayo Pedas</td>
+          <td>Varian pedas dengan saus cabai homemade.</td>
+          <td>Rp5.500</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><img src="img/bolognes.webp" alt="Risol Bolognese" /></td>
+          <td>Risol Bolognese</td>
+          <td>
+            Risol renyah dengan isian saus bolognaise daging premium dan keju
+            melted.
+          </td>
+          <td>Rp5.500</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><img src="img/donatcoklat.jpg" alt="Donat Coklat" /></td>
+          <td>Donat Coklat</td>
+          <td>Donat empuk topping coklat leleh.</td>
+          <td>Rp5.000</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><img src="img/donatkeju.jpg" alt="Donat Keju" /></td>
+          <td>Donat Keju</td>
+          <td>Donat lembut dengan taburan keju premium.</td>
+          <td>Rp5.500</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><img src="img/matcha.jpg" alt="Donat Matcha" /></td>
+          <td>Donat Matcha</td>
+          <td>Donat lembut diselimuti glaze matcha asli Jepang.</td>
+          <td>Rp5.500</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+      </table>
+    </main>
+
+    <footer>© 2024 JAJANN.MAUDYE | Snack Lezat Buatan Homemade</footer>
+  </body>
+</html>
